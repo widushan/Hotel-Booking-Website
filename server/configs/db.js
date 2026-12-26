@@ -1,7 +1,22 @@
 import dns from "dns";
 import mongoose from "mongoose";
 
+let cachedPromise = null;
+let listenersAttached = false;
+
 const connectDB = async () => {
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection;
+    }
+
+    if (cachedPromise) {
+        return cachedPromise;
+    }
+
+    if (!process.env.MONGODB_URI) {
+        throw new Error("Missing MONGODB_URI environment variable");
+    }
+
     try {
         console.log("Attempting to connect to MongoDB...");
 
@@ -10,9 +25,6 @@ const connectDB = async () => {
             dns.setServers(["8.8.8.8", "1.1.1.1"]);
         }
 
-        // Set mongoose options to prevent timeout issues
-        mongoose.set('bufferCommands', false);
-
         const options = {
             dbName: 'Hotel-Book',
             serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of 30s
@@ -20,23 +32,32 @@ const connectDB = async () => {
             maxPoolSize: 10, // Maintain up to 10 socket connections
         };
 
-        mongoose.connection.on('connected', () => {
-            console.log('✅ Connected to MongoDB successfully');
-        });
+        if (!listenersAttached) {
+            listenersAttached = true;
+            mongoose.connection.on('connected', () => {
+                console.log('✅ Connected to MongoDB successfully');
+            });
 
-        mongoose.connection.on('error', (err) => {
-            console.error('❌ MongoDB connection error:', err);
-        });
+            mongoose.connection.on('error', (err) => {
+                console.error('❌ MongoDB connection error:', err);
+            });
 
-        mongoose.connection.on('disconnected', () => {
-            console.log('⚠️ MongoDB disconnected');
-        });
+            mongoose.connection.on('disconnected', () => {
+                console.log('⚠️ MongoDB disconnected');
+            });
+        }
 
-        await mongoose.connect(process.env.MONGODB_URI, options);
+        cachedPromise = mongoose.connect(process.env.MONGODB_URI, options);
+        await cachedPromise;
+        return mongoose.connection;
 
     } catch (error) {
+        cachedPromise = null;
         console.error('❌ Failed to connect to MongoDB:', error.message);
-        process.exit(1); // Exit if database connection fails
+        if (!process.env.VERCEL) {
+            process.exit(1); // Exit locally if database connection fails
+        }
+        throw error;
     }
 };
 

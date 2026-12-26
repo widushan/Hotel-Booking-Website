@@ -14,10 +14,10 @@
   </p>
 
   <p>
-    <a href="https://hotel-booking-website-cyan-eta.vercel.app/" target="_blank">
+    <a href="https://quickstay-virid.vercel.app/" target="_blank">
       <img src="https://img.shields.io/badge/Live_Demo-Visit_Site-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
     </a>
-    <a href="https://hotel-booking-backend-five-vert.vercel.app/" target="_blank">
+    <a href="https://hotel-booking-website-server-pi.vercel.app/" target="_blank">
       <img src="https://img.shields.io/badge/Backend_API-Live_Server-0F766E?style=for-the-badge&logo=express&logoColor=white" alt="Backend API" />
     </a>
     <img src="https://img.shields.io/badge/License-MIT-B45309?style=for-the-badge" alt="MIT License" />
@@ -253,8 +253,8 @@ npm run dev
 
 | Service | Platform | Live URL |
 | :--- | :---: | :--- |
-| **Frontend Client** | Vercel | [hotel-booking-website-cyan-eta.vercel.app](https://hotel-booking-website-cyan-eta.vercel.app/) |
-| **Backend API** | Vercel | [hotel-booking-backend-five-vert.vercel.app](https://hotel-booking-backend-five-vert.vercel.app/) |
+| **Frontend Client** | Vercel | [quickstay-virid.vercel.app](https://quickstay-virid.vercel.app/) |
+| **Backend API** | Vercel | [hotel-booking-website-server-pi.vercel.app](https://hotel-booking-website-server-pi.vercel.app/) |
 
 ---
 
